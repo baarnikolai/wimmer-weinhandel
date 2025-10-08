@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wimmer Weine – Weingut & Vinothek | Tirol</title>
+  <meta name="description" content="Regionale Weine, Sekt & Geschenkartikel. Abholung in Völs, Versand auf Anfrage. Jetzt bestellen oder telefonisch anfragen.">
+  <meta name="theme-color" content="#5a0a1f">
+  <style>
+    :root{
+      --bg:#fffdf9;
+      --ink:#1f1b1a;
+      --muted:#6b6460;
+      --primary:#6b0f27;
+      --primary-2:#8e1b3a;
+      --accent:#c8a96b;
+      --card:#ffffff;
+      --shadow: 0 10px 30px rgba(0,0,0,.08);
+      --radius:18px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;color:var(--ink);background:var(--bg);line-height:1.5}
+    a{color:var(--primary);text-decoration:none}
+    a:hover{color:var(--primary-2)}
+    .container{max-width:1160px;margin:0 auto;padding:0 20px}
+
+    /* Header + brand */
+    header{position:sticky;top:0;z-index:50;background:#fffdf9cc;border-bottom:1px solid #0001;backdrop-filter:blur(6px)}
+    .nav{display:flex;justify-content:space-between;align-items:center;padding:10px 0}
+    .brand img{height:64px;width:auto;display:block}
+    @media(max-width:900px){.brand img{height:52px}}
+    .nav-actions{display:flex;gap:12px}
+    .btn{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;border:1px solid #0001;background:#fff;box-shadow:var(--shadow)}
+
+    /* Hero */
+    .hero{border-bottom:1px solid rgba(0,0,0,.06)}
+    .hero-inner{display:grid;grid-template-columns:1.2fr .8fr;gap:36px;padding:56px 0 32px}
+    @media(max-width:900px){.hero-inner{grid-template-columns:1fr;padding:28px 0}}
+    .tag{display:inline-flex;gap:8px;align-items:center;font-size:13px;color:var(--primary);background:rgba(107,15,39,.08);padding:6px 10px;border-radius:999px;border:1px solid rgba(107,15,39,.15)}
+    .hero h1{font-size:clamp(28px,5vw,48px);line-height:1.1;margin:12px 0}
+    .hero p{color:var(--muted);font-size:18px;margin:0 0 18px}
+    .hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
+    .hero-media{border-radius:var(--radius);overflow:hidden;min-height:280px;box-shadow:0 30px 60px rgba(0,0,0,.12)}
+    .hero-media img{width:100%;height:100%;object-fit:cover;display:block}
+    .sep{height:1px;background:linear-gradient(90deg, rgba(0,0,0,0), rgba(0,0,0,.08), rgba(0,0,0,0));margin:24px 0}
+
+    /* Band */
+    .band{background:#fff;border:1px solid rgba(0,0,0,.06);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow)}
+    .band-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+    @media(max-width:900px){.band-grid{grid-template-columns:1fr 1fr}}
+    .chip{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:14px;border:1px solid rgba(0,0,0,.06);background:#fff}
+
+    /* Highlights */
+    section{padding:36px 0}
+    h2{font-size:clamp(22px,3.6vw,30px);margin:0 0 8px}
+    .muted{color:var(--muted)}
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    @media(max-width:900px){.grid-3{grid-template-columns:1fr}}
+    .card{background:#fff;border:1px solid rgba(0,0,0,.06);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+    .card .media{aspect-ratio:16/10;background:#f5f1ea;display:block;overflow:hidden}
+    .card .media img{width:100%;height:100%;object-fit:cover;display:block}
+    .card .body{padding:16px}
+    .price{font-weight:700;color:var(--primary)}
+
+    /* Kontakt + Map */
+    .split{display:grid;grid-template-columns:1.1fr .9fr;gap:16px}
+    @media(max-width:900px){.split{grid-template-columns:1fr}}
+    .hours{background:#fff;border:1px solid rgba(0,0,0,.06);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow)}
+    .hours table{width:100%;border-collapse:collapse;font-size:15px}
+    .hours td{padding:8px 0;border-bottom:1px dashed rgba(0,0,0,.06)}
+    .hours td:last-child{text-align:right}
+    .map{border-radius:var(--radius);overflow:hidden;border:1px solid rgba(0,0,0,.06);box-shadow:var(--shadow);background:linear-gradient(120deg,#f2ece3,#fff)}
+    .map-embed{display:block;width:100%;height:100%;min-height:320px;border:0}
+
+    /* Footer */
+    footer{padding:30px 0 60px;color:#5c5551}
+    .footer-inner{display:grid;grid-template-columns:2fr 1fr 1fr;gap:22px}
+    @media(max-width:900px){.footer-inner{grid-template-columns:1fr}}
+    .footer-brand img{height:56px;width:auto;display:block}
+    .copyright{margin-top:20px;font-size:13px;color:#7a726e}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <img src="wimmer-weine-logo.png" alt="Wimmer Weine Logo">
+      </div>
+      <nav class="nav-actions" aria-label="Schnellzugriff">
+        <a class="btn" href="#sortiment">Sortiment</a>
+        <a class="btn" href="#kontakt">Anrufen / Kontakt</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-inner">
+        <div>
+          <span class="tag">Familienbetrieb · Abholung in Völs · Regionale Auswahl</span>
+          <h1>Wein. Sekt. Geschenkideen.<br><span style="color:var(--primary)">Direkt vor Ort – oder bequem anfragen.</span></h1>
+          <p>Entdecken Sie eine kuratierte Auswahl an Weinen & Sekt. Abholung in Völs zu Abholpreisen – Versand auf Anfrage. Persönliche Beratung inklusive.</p>
+          <div class="hero-cta">
+            <a class="btn" href="#sortiment">Jetzt bestellen</a>
+            <a class="btn" href="#kontakt">Öffnungszeiten & Anfahrt</a>
+          </div>
+          <div class="sep"></div>
+          <div class="band">
+            <div class="band-grid">
+              <div class="chip">Persönliche Empfehlung</div>
+              <div class="chip">Abholpreise vor Ort</div>
+              <div class="chip">Regional & fair</div>
+              <div class="chip">Kostenlose Abholung</div>
+            </div>
+          </div>
+        </div>
+        <div class="hero-media" aria-hidden="true">
+          <img src="hero-weinflaschen.jpg" alt="Verschiedene Weinflaschen vor Holzstapeln">
+        </div>
+      </div>
+    </section>
+
+    <!-- HIGHLIGHTS -->
+    <section id="sortiment">
+      <div class="container">
+        <h2>Beliebte Highlights</h2>
+        <p class="muted">Eine kleine Auswahl – mehr vor Ort oder auf Anfrage.</p>
+        <div class="grid-3" role="list">
+          <article class="card" role="listitem">
+            <div class="media" aria-hidden="true">
+              <img src="passo-cardinale.jpg" alt="Passo Cardinale Manduria DOP 2020 – Flasche">
+            </div>
+            <div class="body">
+              <h3>Passo Cardinale Manduria DOP 2020</h3>
+              <p>Intensiver Rotwein mit Aromen dunkler Früchte, feinen Noten von Lakritze und Kaffee sowie einer Nuance Waldbeeren. Harmonische Struktur mit frischer Eleganz.</p>
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+                <span class="price">€ 12,00</span>
+                <a class="btn" href="#kontakt" aria-label="Jetzt anfragen Passo Cardinale">Anfragen</a>
+              </div>
+            </div>
+          </article>
+          <article class="card" role="listitem">
+            <div class="media" aria-hidden="true">
+              <img src="chardonnay-kaeferberg.jpg" alt="Chardonnay Ried Käferberg – Flasche">
+            </div>
+            <div class="body">
+              <h3>Chardonnay Ried Käferberg</h3>
+              <p>Feine Frucht nach Kernobst, unterlegt mit Kräutern und zarten Heutönen. Kompakt, geradlinig und elegant.</p>
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+                <span class="price">€ 11,00</span>
+                <a class="btn" href="#kontakt" aria-label="Jetzt anfragen Chardonnay Käferberg">Anfragen</a>
+              </div>
+            </div>
+          </article>
+          <article class="card" role="listitem">
+            <div class="media" aria-hidden="true">
+              <img src="rosarose-spumante.jpg" alt="Rosarose Spumante Rosato Monticello – Flasche">
+            </div>
+            <div class="body">
+              <h3>Rosarose Spumante Rosato Monticello</h3>
+              <p>Rosé-Schaumwein aus Negroamaro: trocken ausgebaut, frisch und spritzig mit eleganter Perlage.</p>
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+                <span class="price">€ 8,00</span>
+                <a class="btn" href="#kontakt" aria-label="Jetzt anfragen Rosarose Spumante">Anfragen</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- KONTAKT -->
+    <section id="kontakt">
+      <div class="container split">
+        <div class="hours" aria-label="Öffnungszeiten & Kontakt">
+          <h2>Kontakt & Öffnungszeiten</h2>
+          <p class="muted">Völs · Bahnhofsnähe · Abholung & Beratung</p>
+          <div class="sep" style="margin:14px 0"></div>
+          <table aria-label="Öffnungszeiten">
+            <tbody>
+              <tr><td>Montag – Freitag</td><td>09:00 – 12:00 · 14:00 – 18:00</td></tr>
+              <tr><td>Samstag</td><td>09:00 – 12:00</td></tr>
+              <tr><td>Sonn- & Feiertag</td><td>geschlossen</td></tr>
+            </tbody>
+          </table>
+          <div class="sep"></div>
+          <div style="display:grid;gap:10px">
+            <a class="btn" href="tel:+435120000000" aria-label="Jetzt anrufen">Jetzt anrufen</a>
+            <a class="btn" href="mailto:info@wimmer-wein.at" aria-label="E-Mail schreiben">E-Mail senden</a>
+          </div>
+          <p style="font-size:13px;color:var(--muted);margin-top:12px">Hinweis: Versand auf Anfrage · Abholpreise vor Ort</p>
+        </div>
+        <div class="map" aria-label="Karte & Anfahrt">
+          <div class="map-embed" role="img" aria-label="Kartenplatzhalter – hier könnte eine Anfahrtskarte eingebettet sein">
+            <div style="display:flex;align-items:center;justify-content:center;height:100%;color:#7b736e;flex-direction:column;padding:20px;text-align:center">
+              <svg width="56" height="56" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C8.14 2 5 5.14 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.86-3.14-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5S10.62 6.5 12 6.5s2.5 1.12 2.5 2.5S13.38 11.5 12 11.5z"/></svg>
+              <div style="margin-top:8px">Hier erscheint Ihre Anfahrtskarte (Google&nbsp;Maps)</div>
+              <div style="font-size:13px;color:#9a928e;margin-top:6px">Adresse & Routenlink können integriert werden</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="wimmer-weine-logo.png" alt="Wimmer Weine Logo">
+      </div>
+      <div>
+        <strong>Kontakt</strong>
+        <ul style="list-style:none;padding:0;margin:10px 0 0;line-height:1.9">
+          <li><a href="tel:+435120000000">+43 512 000 000</a></li>
+          <li><a href="mailto:info@wimmer-wein.at">info@wimmer-wein.at</a></li>
+          <li>Adresse folgt · 6176 Völs</li>
+        </ul>
+      </div>
+      <div>
+        <strong>Rechtliches</strong>
+        <ul style="list-style:none;padding:0;margin:10px 0 0;line-height:1.9">
+          <li><a href="#">Impressum</a></li>
+          <li><a href="#">Datenschutz</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container copyright">© <span id="y"></span> Wimmer Weine – Alle Rechte vorbehalten.</div>
+  </footer>
+
+  <script>
+    document.getElementById('y').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
